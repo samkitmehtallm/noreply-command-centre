@@ -313,6 +313,8 @@ var C=cm[ck]||(cm[ck]={name:cn,city:a.city||"",n:0,v:0,u:0});C.n++;C.v+=net;
 var pa=Object.keys(pm).map(function(x){return pm[x]}).sort(function(a,b){return b.u-a.u||b.r-a.r});
 var tu=pa.reduce(function(a,p){return a+p.u},0);
 $("topProd").innerHTML='<p class="empty">'+tu+' units sold across '+pa.length+' products ('+LBL[k].toLowerCase()+').</p>'+pa.slice(0,15).map(function(p,i){return '<div class="rk"><i>'+(i+1)+'</i><div>'+esc(p.name)+'<small>'+inr(p.r)+' at list price</small></div><b>'+p.u+(p.u===1?' unit':' units')+'</b></div>'}).join("");
+var hasC=list.some(function(o){return o.customer&&o.customer.id});
+if(!hasC){$("topCust").innerHTML='<p class="empty">Shopify did not share customer names. In the Dev Dashboard, request protected customer data access for the app, then release a new version.</p>';return}
 var ca=Object.keys(cm).map(function(x){return cm[x]});
 var rp=ca.filter(function(c){return c.n>1}).length;
 ca.sort(S.custSort==="v"?function(a,b){return b.v-a.v||b.n-a.n}:function(a,b){return b.n-a.n||b.v-a.v});
