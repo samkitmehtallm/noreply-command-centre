@@ -1,4 +1,4 @@
-const F='name createdAt cancelledAt displayFinancialStatus displayFulfillmentStatus paymentGatewayNames totalPriceSet{shopMoney{amount}} totalDiscountsSet{shopMoney{amount}} totalRefundedSet{shopMoney{amount}} shippingAddress{city province} lineItems(first:15){nodes{title quantity originalUnitPriceSet{shopMoney{amount}}}}';
+const F='name createdAt cancelledAt displayFinancialStatus displayFulfillmentStatus paymentGatewayNames totalPriceSet{shopMoney{amount}} totalDiscountsSet{shopMoney{amount}} totalRefundedSet{shopMoney{amount}} shippingAddress{city province} customer{id displayName} lineItems(first:15){nodes{title quantity originalUnitPriceSet{shopMoney{amount}}}}';
 export default async function handler(req,res){
   res.setHeader('Cache-Control','no-store');
   const store=process.env.SHOPIFY_STORE,token=process.env.SHOPIFY_TOKEN;

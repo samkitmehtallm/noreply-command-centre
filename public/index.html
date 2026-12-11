@@ -31,6 +31,8 @@ a{color:#ffb3b5;text-decoration:underline}
 footer{text-align:center;padding:18px 0 8px}footer img{width:52px;height:auto;opacity:.95}
 @media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
 .page{display:none}.page.on{display:block}
+.two{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:700px){.two{grid-template-columns:1fr 1fr}}
+.rk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}.rk:first-of-type{border-top:0}.rk i{font-style:normal;font-weight:700;color:#ff6b6e;min-width:22px}.rk div{flex:1}.rk small{color:var(--mute);display:block}.rk b{white-space:nowrap}
 .nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;gap:4px;padding:6px;border-radius:28px 10px 28px 10px;background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.06)),rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.38);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 28px rgba(0,0,0,.45)}
 .nav a{flex:1;text-align:center;padding:10px 2px;font-size:12px;font-weight:600;color:#ffe3e3;text-decoration:none;border-radius:20px 8px 20px 8px}
 .nav a.on{background:rgba(255,255,255,.9);color:#b00a10}
@@ -88,6 +90,12 @@ input:focus{outline:2px solid rgba(255,255,255,.8);outline-offset:1px}
 <div class="card"><h2 id="profTitle">Profit</h2><div id="profBody"><p class="empty">Loading orders from Shopify.</p></div></div>
 <div class="card"><h2>Products with no cost</h2><div id="missList"><p class="empty">Nothing to show yet.</p></div></div>
 </section>
+<section class="page" id="p-top">
+<div class="seg" id="topSeg"><button data-k="d30" class="on">30 days</button><button data-k="all">All time</button></div>
+<div class="two">
+<div class="card"><h2>Bestsellers</h2><div id="topProd"><p class="empty">Loading orders from Shopify.</p></div></div>
+<div class="card"><h2>Top customers</h2><div class="seg" id="custSort"><button data-s="n" class="on">By orders</button><button data-s="v">By value</button></div><div id="topCust"><p class="empty">Loading orders from Shopify.</p></div></div>
+</div></section>
 <section class="page" id="p-costs">
 <div class="card"><h2>Rates and fees</h2><div class="sgrid" id="setGrid"></div><p class="empty" id="setNote"></p></div>
 <div class="card"><h2>Product costs</h2>
@@ -152,6 +160,7 @@ input:focus{outline:2px solid rgba(255,255,255,.8);outline-offset:1px}
 <nav class="nav" aria-label="Pages">
 <a href="#home" data-p="home">Home</a>
 <a href="#profit" data-p="profit">Profit</a>
+<a href="#top" data-p="top">Top</a>
 <a href="#costs" data-p="costs">Costs</a>
 <a href="#inbox" data-p="inbox">Inbox</a>
 <a href="#content" data-p="content">Content</a>
@@ -160,7 +169,7 @@ input:focus{outline:2px solid rgba(255,255,255,.8);outline-offset:1px}
 </nav>
 <script>
 (function(){
-var names=["intro","home","profit","costs","inbox","content","instagram","creators"];
+var names=["intro","home","profit","top","costs","inbox","content","instagram","creators"];
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function inr(n){return (n<0?"-":"")+"₹"+Math.abs(Math.round(n)).toLocaleString("en-IN")}
@@ -170,11 +179,11 @@ var DEF={razorpay:0.01,checkout:0.02,checkoutCod:0.025,gstFees:0.18,gstSales:0.0
 var S={rates:Object.assign({},DEF),costs:{},db:null,mcp:null,today:null,todayAt:0,per:{},perKey:"today",dbReady:false,conn:"connecting"};
 var SETS=[["razorpay","Razorpay fee %",1],["checkout","Checkout fee % (prepaid)",1],["checkoutCod","Checkout fee % (COD)",1],["gstFees","GST on fees %",1],["gstSales","GST in prices %",1],["codAdvance","COD paid online %",1],["shipBase","Shipping, first 500 g (₹)",0],["shipExtra","Each extra 500 g (₹)",0],["cacPerOrder","Ad cost per order (₹)",0],["packaging","Packaging per order (₹)",0],["fallbackCogs","Cost when none set (₹)",0]];
 var SERVER="Shopify",TOOL="graphql_query";
-var FIELDS="name createdAt cancelledAt displayFinancialStatus displayFulfillmentStatus paymentGatewayNames totalPriceSet{shopMoney{amount}} totalDiscountsSet{shopMoney{amount}} totalRefundedSet{shopMoney{amount}} shippingAddress{city province} lineItems(first:15){nodes{title quantity originalUnitPriceSet{shopMoney{amount}}}}";
+var FIELDS="name createdAt cancelledAt displayFinancialStatus displayFulfillmentStatus paymentGatewayNames totalPriceSet{shopMoney{amount}} totalDiscountsSet{shopMoney{amount}} totalRefundedSet{shopMoney{amount}} shippingAddress{city province} customer{id displayName} lineItems(first:15){nodes{title quantity originalUnitPriceSet{shopMoney{amount}}}}";
 function q(since){return "query($after:String){ orders(first:100, after:$after, query:\"created_at:>='"+since+"'\", sortKey:CREATED_AT, reverse:true){ pageInfo{hasNextPage endCursor} nodes{"+FIELDS+"} } }"}
 function isoZ(ms){return new Date(ms).toISOString().replace(/\.\d+Z$/,"Z")}
 function dayStart(){var n=Date.now()+19800000,d=new Date(n);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-19800000}
-function sinceFor(k){return isoZ(dayStart()-({today:0,d7:6,d30:29}[k])*864e5)}
+function sinceFor(k){if(k==="all")return "2020-01-01T00:00:00Z";return isoZ(dayStart()-({today:0,d7:6,d30:29}[k])*864e5)}
 function parseRes(res){
 var p=res&&res.payload; if(p&&typeof p==="object"&&p.data)return p;
 if(res&&res.structuredContent&&res.structuredContent.data)return res.structuredContent;
@@ -257,7 +266,7 @@ if(!watching)watching=S.mcp.watchTool(SERVER,TOOL,input,function(ev){if(ev.type=
 /* ---------- Profit ---------- */
 async function pull(k){
 var since=sinceFor(k),after=null,out=[];
-for(var p=0;p<12;p++){
+for(var p=0;p<(k==="all"?60:12);p++){
 var input={query:q(since),first:100};if(after)input.after=after;
 var res=await S.mcp.callTool(SERVER,TOOL,input,{cache:{staleTime:60000,gcTime:300000}});
 var o=nodesOf(parseRes(res));out=out.concat(o.nodes||[]);
@@ -274,7 +283,7 @@ S.per[k]=Object.assign({},P,{loading:true});renderProfit();
 pull(k).then(function(list){S.per[k]={orders:list,at:Date.now(),loading:false};renderAll()}).catch(function(e){S.per[k]=Object.assign({},S.per[k],{loading:false,err:e});renderProfit()});
 }
 function periodOrders(k){if(k==="today")return S.today;var P=S.per[k];return P&&P.orders||null}
-var LBL={today:"Today",d7:"Last 7 days",d30:"Last 30 days"};
+var LBL={today:"Today",d7:"Last 7 days",d30:"Last 30 days",all:"All time"};
 function row(l,v,c){return '<div class="prow '+(c||"")+'"><span>'+l+'</span><span>'+v+'</span></div>'}
 function renderProfit(){
 var k=S.perKey,body=$("profBody");$("profTitle").textContent=LBL[k];
@@ -282,7 +291,7 @@ var list=periodOrders(k),P=S.per[k];
 if(!list){body.innerHTML='<p class="empty">'+(P&&P.err?esc(errText(P.err)):S.mcp?"Loading orders from Shopify.":"Open this page to load orders.")+'</p>';$("missList").innerHTML='<p class="empty">Nothing to show yet.</p>';return}
 var es=list.map(econ),t=sum(es),live=t.n-t.cancelled;
 var cov=t.units?1-t.unitsMiss/t.units:1;
-body.innerHTML=row("Orders",String(live)+(t.cancelled?" ("+t.cancelled+" cancelled)":""))+row("Order value",inr(t.total))+row("Refunded","-"+inr(t.ref),"sub")+row("GST in prices","-"+inr(t.gst),"sub")+
+body.innerHTML=row("Orders",String(live)+(t.cancelled?" ("+t.cancelled+" cancelled)":""))+row("Units sold",String(t.units))+row("Order value",inr(t.total))+row("Refunded","-"+inr(t.ref),"sub")+row("GST in prices","-"+inr(t.gst),"sub")+
 row("Net revenue",inr(t.net),"sum")+row("Razorpay fee","-"+inr(t.rz),"sub")+row("Checkout fee","-"+inr(t.ck),"sub")+row("GST on fees","-"+inr(t.gf),"sub")+row("Shipping (estimated)","-"+inr(t.ship),"sub")+
 row("Product cost","-"+inr(t.cogs),"sub")+row("Packaging","-"+inr(t.pack),"sub")+row("Contribution before ads",inr(t.net-t.rz-t.ck-t.gf-t.ship-t.cogs-t.pack),"sum")+row("Ad cost","-"+inr(t.cac),"sub")+
 row("Contribution after ads",inr(t.contrib),"sum")+row("Margin",t.net>0?pc(t.contrib/t.net):"–")+row("Orders with a product cost",pc(cov))+
@@ -290,6 +299,25 @@ row("Contribution after ads",inr(t.contrib),"sum")+row("Margin",t.net>0?pc(t.con
 var map={};es.forEach(function(e){if(e.cancelled)return;e.prods.forEach(function(p){if(!p.has){var m=map[p.k]||(map[p.k]={name:p.name,q:0});m.q+=p.q}})});
 var arr=Object.keys(map).map(function(x){return map[x]}).sort(function(a,b){return b.q-a.q});
 $("missList").innerHTML=arr.length?arr.map(function(m){return '<div class="row"><div>'+esc(m.name)+'<small>'+m.q+' sold in this period</small></div><a href="#costs">Add cost</a></div>'}).join(""):'<p class="empty">Every product sold in this period has a cost.</p>';
+}
+/* ---------- Top ---------- */
+S.topKey="d30";S.custSort="n";
+function renderTop(){
+var k=S.topKey,list=periodOrders(k),P=S.per[k];
+if(!list){var m='<p class="empty">'+(P&&P.err?esc(errText(P.err)):S.mcp?"Loading orders from Shopify.":"Open this page to load orders.")+'</p>';$("topProd").innerHTML=m;$("topCust").innerHTML=m;return}
+var pm={},cm={};
+list.forEach(function(o){if(o.cancelledAt)return;var net=g(o.totalPriceSet)-g(o.totalRefundedSet);
+var c=o.customer,a=o.shippingAddress||{},ck=c&&c.id?c.id:"n:"+(o.name||"");var cn=(c&&c.displayName)||"Guest";
+var C=cm[ck]||(cm[ck]={name:cn,city:a.city||"",n:0,v:0,u:0});C.n++;C.v+=net;
+((o.lineItems&&o.lineItems.nodes)||[]).forEach(function(li){var q=li.quantity||0,kk=key(li.title),P2=pm[kk]||(pm[kk]={name:li.title,u:0,r:0});P2.u+=q;P2.r+=q*g(li.originalUnitPriceSet);C.u+=q})});
+var pa=Object.keys(pm).map(function(x){return pm[x]}).sort(function(a,b){return b.u-a.u||b.r-a.r});
+var tu=pa.reduce(function(a,p){return a+p.u},0);
+$("topProd").innerHTML='<p class="empty">'+tu+' units sold across '+pa.length+' products ('+LBL[k].toLowerCase()+').</p>'+pa.slice(0,15).map(function(p,i){return '<div class="rk"><i>'+(i+1)+'</i><div>'+esc(p.name)+'<small>'+inr(p.r)+' at list price</small></div><b>'+p.u+(p.u===1?' unit':' units')+'</b></div>'}).join("");
+var ca=Object.keys(cm).map(function(x){return cm[x]});
+var rp=ca.filter(function(c){return c.n>1}).length;
+ca.sort(S.custSort==="v"?function(a,b){return b.v-a.v||b.n-a.n}:function(a,b){return b.n-a.n||b.v-a.v});
+$("topCust").insertAdjacentHTML("afterbegin","");
+$("topCust").innerHTML='<p class="empty">'+ca.length+' customers, '+rp+' ordered more than once ('+(ca.length?pc(rp/ca.length):"0%")+').</p>'+ca.slice(0,15).map(function(c,i){return '<div class="rk"><i>'+(i+1)+'</i><div>'+esc(c.name)+'<small>'+(c.city?esc(c.city)+" · ":"")+c.u+' units</small></div><b>'+c.n+(c.n===1?' order':' orders')+' · '+inr(c.v)+'</b></div>'}).join("");
 }
 /* ---------- Costs ---------- */
 function renderSettings(){
@@ -327,14 +355,16 @@ var v=parseFloat(val);if(!(v>=0)){toast("Enter a number");return}
 var d=Object.assign({},S.rates);d[k]=p?v/100:v;
 S.db.doc("settings/rates").set(d).then(function(){toast("Saved")}).catch(function(){toast("Couldn’t save. Try again.")});
 }
-function renderAll(){renderHome();renderProfit();renderSettings();renderCosts()}
+function renderAll(){renderHome();renderProfit();renderTop();renderSettings();renderCosts()}
 /* ---------- wiring ---------- */
 function go(){var h=(location.hash||"").replace("#","");if(names.indexOf(h)<0)h="intro";document.body.classList.toggle("intro",h==="intro");
 names.forEach(function(n){var el=$("p-"+n);if(el)el.classList.toggle("on",n===h)});
 document.querySelectorAll(".nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-p")===h)});window.scrollTo(0,0);
-if(h==="profit")loadPeriod(S.perKey);if(h==="costs")loadPeriod("d30");}
+if(h==="profit")loadPeriod(S.perKey);if(h==="costs")loadPeriod("d30");if(h==="top")loadPeriod(S.topKey);}
 window.addEventListener("hashchange",go);
 $("seg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;S.perKey=b.getAttribute("data-k");[].forEach.call($("seg").children,function(x){x.classList.toggle("on",x===b)});loadPeriod(S.perKey)});
+$("topSeg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;S.topKey=b.getAttribute("data-k");[].forEach.call($("topSeg").children,function(x){x.classList.toggle("on",x===b)});renderTop();loadPeriod(S.topKey)});
+$("custSort").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;S.custSort=b.getAttribute("data-s");[].forEach.call($("custSort").children,function(x){x.classList.toggle("on",x===b)});renderTop()});
 $("costFilter").addEventListener("input",renderCosts);$("missOnly").addEventListener("change",renderCosts);
 $("costRows").addEventListener("change",function(e){var i=e.target;if(i.dataset&&i.dataset.k)saveCost(i.dataset.k,i.dataset.n,i.value)});
 $("setGrid").addEventListener("change",function(e){var i=e.target;if(i.dataset&&i.dataset.s)saveRate(i.dataset.s,i.dataset.p==="1",i.value)});
@@ -350,7 +380,7 @@ watchTool:function(sv,tool,input,cb,o){var t=setInterval(function(){if(document.
 };
 S.db={doc:function(p){return {set:function(d){return api("/api/data",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({path:p,data:d})}).then(function(){return pollData()})}}}};
 function pollData(){return api("/api/data").then(function(j){S.costs=j.costs||{};if(j.rates)S.rates=Object.assign({},DEF,j.rates);S.dbReady=true;renderAll()}).catch(function(){S.dbReady=false;renderCosts()})}
-pollData();setInterval(function(){if(!document.hidden&&!document.activeElement.matches("input"))pollData()},20000);
+go();pollData();setInterval(function(){if(!document.hidden&&!document.activeElement.matches("input"))pollData()},20000);
 startToday();
 })();
 </script>
