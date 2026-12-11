@@ -7,8 +7,8 @@ async function getToken(shop){
   if(!id||!secret)return null;
   if(cache.tok&&Date.now()<cache.exp)return cache.tok;
   const r=await fetch(`https://${shop}/admin/oauth/access_token`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'client_credentials',client_id:id,client_secret:secret})});
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok||!j.access_token)throw new Error('Token exchange failed ('+r.status+'): '+(j.error_description||j.error||j.errors||'check client id, secret, store address and that the app is installed on the store'));
+  const raw=await r.text();let j={};try{j=JSON.parse(raw)}catch(e){}
+  if(!r.ok||!j.access_token)throw new Error('Token exchange failed ('+r.status+') at '+shop+': '+raw.replace(/\s+/g,' ').slice(0,240)+' [id length '+id.length+', secret length '+secret.length+']');
   cache={tok:j.access_token,exp:Date.now()+((j.expires_in||86400)-300)*1000};
   return cache.tok;
 }
