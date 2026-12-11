@@ -317,7 +317,7 @@ var ca=Object.keys(cm).map(function(x){return cm[x]});
 var rp=ca.filter(function(c){return c.n>1}).length;
 ca.sort(S.custSort==="v"?function(a,b){return b.v-a.v||b.n-a.n}:function(a,b){return b.n-a.n||b.v-a.v});
 $("topCust").insertAdjacentHTML("afterbegin","");
-$("topCust").innerHTML='<p class="empty">'+ca.length+' customers, '+rp+' ordered more than once ('+(ca.length?pc(rp/ca.length):"0%")+').</p>'+ca.slice(0,15).map(function(c,i){return '<div class="rk"><i>'+(i+1)+'</i><div>'+esc(c.name)+'<small>'+(c.city?esc(c.city)+" · ":"")+c.u+' units</small></div><b>'+c.n+(c.n===1?' order':' orders')+' · '+inr(c.v)+'</b></div>'}).join("");
+$("topCust").innerHTML='<p class="empty">'+ca.length+' customers, '+rp+' ordered more than once ('+(ca.length?pc(rp/ca.length):"0%")+').</p>'+ca.slice(0,15).map(function(c,i){return '<div class="rk"><i>'+(i+1)+'</i><div>'+esc(c.name)+'<small>'+(c.city?esc(c.city)+" · ":"")+c.u+(c.u===1?' unit':' units')+'</small></div><b>'+c.n+(c.n===1?' order':' orders')+' · '+inr(c.v)+'</b></div>'}).join("");
 }
 /* ---------- Costs ---------- */
 function renderSettings(){
