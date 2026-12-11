@@ -166,9 +166,9 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function inr(n){return (n<0?"-":"")+"₹"+Math.abs(Math.round(n)).toLocaleString("en-IN")}
 function pc(n){return (n*100).toFixed(1)+"%"}
 function key(t){return String(t).toLowerCase().replace(/’/g,"'").replace(/'/g,"").replace(/[^a-z0-9]/g,"")}
-var DEF={razorpay:0.01,checkout:0.025,gstFees:0.18,gstSales:0.05,codAdvance:0.2,shipBase:80,shipExtra:20,cacPerOrder:0,packaging:0,fallbackCogs:0};
+var DEF={razorpay:0.01,checkout:0.02,checkoutCod:0.025,gstFees:0.18,gstSales:0.05,codAdvance:0.2,shipBase:80,shipExtra:20,cacPerOrder:0,packaging:0,fallbackCogs:0};
 var S={rates:Object.assign({},DEF),costs:{},db:null,mcp:null,today:null,todayAt:0,per:{},perKey:"today",dbReady:false,conn:"connecting"};
-var SETS=[["razorpay","Razorpay fee %",1],["checkout","Checkout fee %",1],["gstFees","GST on fees %",1],["gstSales","GST in prices %",1],["codAdvance","COD paid online %",1],["shipBase","Shipping, first 500 g (₹)",0],["shipExtra","Each extra 500 g (₹)",0],["cacPerOrder","Ad cost per order (₹)",0],["packaging","Packaging per order (₹)",0],["fallbackCogs","Cost when none set (₹)",0]];
+var SETS=[["razorpay","Razorpay fee %",1],["checkout","Checkout fee % (prepaid)",1],["checkoutCod","Checkout fee % (COD)",1],["gstFees","GST on fees %",1],["gstSales","GST in prices %",1],["codAdvance","COD paid online %",1],["shipBase","Shipping, first 500 g (₹)",0],["shipExtra","Each extra 500 g (₹)",0],["cacPerOrder","Ad cost per order (₹)",0],["packaging","Packaging per order (₹)",0],["fallbackCogs","Cost when none set (₹)",0]];
 var SERVER="Shopify",TOOL="graphql_query";
 var FIELDS="name createdAt cancelledAt displayFinancialStatus displayFulfillmentStatus paymentGatewayNames totalPriceSet{shopMoney{amount}} totalDiscountsSet{shopMoney{amount}} totalRefundedSet{shopMoney{amount}} shippingAddress{city province} lineItems(first:15){nodes{title quantity originalUnitPriceSet{shopMoney{amount}}}}";
 function q(since){return "query($after:String){ orders(first:100, after:$after, query:\"created_at:>='"+since+"'\", sortKey:CREATED_AT, reverse:true){ pageInfo{hasNextPage endCursor} nodes{"+FIELDS+"} } }"}
@@ -207,7 +207,7 @@ prods.push({k:k,name:li.title,q:qn,has:has});
 if(!cancelled){if(has)cogs+=qn*c.cost;else{cogs+=qn*(R.fallbackCogs||0);miss+=qn}}});
 slabs=Math.max(slabs,1);
 var gst=(total-ref)*R.gstSales/(1+R.gstSales),net=total-ref-gst;
-var rz=(pre?total:cod?total*R.codAdvance:0)*R.razorpay,ck=total*R.checkout,gf=(rz+ck)*R.gstFees;
+var rz=(pre?total:cod?total*R.codAdvance:0)*R.razorpay,ck=total*(cod?(R.checkoutCod||R.checkout):R.checkout),gf=(rz+ck)*R.gstFees;
 var ship=cancelled?0:R.shipBase+R.shipExtra*(slabs-1),pack=cancelled?0:(R.packaging||0),cac=R.cacPerOrder||0;
 var contrib=net-rz-ck-gf-ship-cogs-pack-cac;
 return {o:o,total:total,ref:ref,disc:disc,mrp:mrp,units:units,net:net,gst:gst,rz:rz,ck:ck,gf:gf,ship:ship,cogs:cogs,pack:pack,cac:cac,contrib:contrib,miss:miss,prods:prods,cancelled:cancelled};
