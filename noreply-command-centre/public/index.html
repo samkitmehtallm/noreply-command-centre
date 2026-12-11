@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOREPLY Studios</title>
+<meta name="claude:search" content="Dashboard for the NOREPLY streetwear brand. Shows live Shopify orders for today, profit per period after fees, shipping, product cost and ad spend, and an editable product cost sheet. Also has snapshot pages for inbox, Drive content, Instagram and creators. Looks like a red and black glass operations board, a founder command center or order and margin tracker.">
+<style>
+:root{--bg:#0a0a0a;--card:rgba(8,8,8,.78);--ink:#fff;--mute:#d3b3b3;--line:rgba(255,255,255,.16);--red:#ff3b3e;--ok:#5be39b;--warn:#ffb24a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{background:#000}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px;background:radial-gradient(circle at 15% 12%,rgba(255,140,140,.55),transparent 38%),radial-gradient(circle at 88% 55%,rgba(255,50,50,.45),transparent 42%),radial-gradient(circle at 30% 90%,rgba(255,60,60,.3),transparent 40%),linear-gradient(160deg,#e10b12 0%,#8a060b 35%,#1a0304 72%,#000 100%) fixed}
+h1{font-size:24px;margin:0;letter-spacing:.02em}h1 span{color:inherit}
+.sub{color:#ffe3e3;font-size:13px;margin:2px 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.k,.card{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.07) 38%,rgba(255,255,255,.03) 62%,rgba(255,255,255,.16) 100%),rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.38);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -24px 40px rgba(0,0,0,.2),0 12px 32px rgba(0,0,0,.4)}
+.k::before,.card::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,0) 30%);pointer-events:none}
+.k{border-radius:30px 10px 30px 10px;padding:14px 16px}
+.k b{display:block;font-size:24px}.k small{color:var(--mute)}
+.card{border-radius:42px 14px 42px 14px;padding:20px 22px;margin-bottom:14px}
+.card h2{font-size:14px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.08em;color:#ff6b6e}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row small{color:var(--mute);display:block}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap;align-self:flex-start;color:#fff}
+.t1{background:#e10b12}.t2{background:#b86e00}.t3{background:#4a4a4a}
+.ok{color:var(--ok)}.warn{color:var(--warn)}
+.empty{color:var(--mute);font-style:italic;font-size:14px}
+a{color:#ffb3b5;text-decoration:underline}
+.tools{overflow-x:auto}
+footer{text-align:center;padding:18px 0 8px}footer img{width:52px;height:auto;opacity:.95}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+.page{display:none}.page.on{display:block}
+.nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;gap:4px;padding:6px;border-radius:28px 10px 28px 10px;background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.06)),rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.38);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 28px rgba(0,0,0,.45)}
+.nav a{flex:1;text-align:center;padding:10px 2px;font-size:12px;font-weight:600;color:#ffe3e3;text-decoration:none;border-radius:20px 8px 20px 8px}
+.nav a.on{background:rgba(255,255,255,.9);color:#b00a10}
+body{padding-bottom:96px}
+@media(min-width:760px){.nav{left:50%;right:auto;transform:translateX(-50%);width:520px}}
+.hero{min-height:72vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+.hero h1{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:clamp(46px,16vw,104px);font-weight:700;letter-spacing:-.035em;line-height:.95;margin:0;text-transform:uppercase}
+.hero h1 em{display:block;font-style:italic;font-weight:300;text-transform:none;letter-spacing:.01em;font-size:.52em;margin-top:8px;color:inherit}
+.hero p{font-style:italic;font-weight:300;color:inherit;margin:18px 0 0;font-size:16px}
+a.enter{margin-top:30px;padding:13px 30px;border-radius:26px 8px 26px 8px;background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.06)),rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 28px rgba(0,0,0,.4);color:#fff;text-decoration:none;font:600 13px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+body.intro>h1,body.intro>.sub,body.intro .nav{display:none}
+footer a{display:inline-block;text-decoration:none}
+.nav a{font-size:11px;padding:10px 0}
+.live{display:flex;align-items:center;gap:8px;font-size:13px;color:#ffe3e3;margin:0 0 12px;flex-wrap:wrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#7a7a7a;display:inline-block}
+.dot.on{background:var(--ok);box-shadow:0 0 0 4px rgba(91,227,155,.2)}.dot.err{background:var(--warn)}
+.btn,.seg button{font:600 12px system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.06)),rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.4);border-radius:18px 6px 18px 6px;padding:8px 14px;cursor:pointer}
+.seg{display:flex;gap:8px;margin-bottom:14px}.seg button{flex:1;padding:10px 0}.seg button.on{background:rgba(255,255,255,.9);color:#b00a10}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.sgrid label{display:block;font-size:12px;color:var(--mute)}
+input[type=number],input[type=search],input[type=text]{width:100%;font:16px system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.3);border-radius:12px 4px 12px 4px;padding:8px 10px;margin-top:3px}
+input:focus{outline:2px solid rgba(255,255,255,.8);outline-offset:1px}
+.frow{display:flex;gap:12px;align-items:center;margin-bottom:8px}.frow input[type=search]{margin:0;flex:1;min-width:0}.chk{font-size:13px;white-space:nowrap}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.crow input{margin:0;text-align:right}
+.crow small{color:var(--mute);display:block}
+.crow.miss .nm::after{content:"Missing";margin-left:8px;font-size:11px;font-weight:700;color:#000;background:var(--warn);padding:1px 7px;border-radius:99px}
+.prow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.prow:first-child{border-top:0}
+.prow.sum{font-weight:700;border-top:2px solid rgba(255,255,255,.5)}
+.prow.sub span:first-child{padding-left:14px;color:var(--mute)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:#fff;color:#8a060b;font-weight:600;padding:9px 16px;border-radius:18px 6px 18px 6px;z-index:40;font-size:13px}
+.nav a{font-size:10.5px;padding:10px 0}
+@media(min-width:760px){.nav{width:620px}}
+</style>
+</head>
+<body>
+<h1>NO<span>REPLY</span> Command Center</h1>
+<p class="sub">Live: Shopify orders, profit and product costs · Snapshot (11 Dec 2026): inbox, Drive, Instagram, creators</p>
+<section class="page on" id="p-intro">
+<div class="hero"><h1>NOREPLY<em>Studios</em></h1><p>No message, just a movement.</p><a class="enter" href="#home">Enter</a></div>
+</section>
+<section class="page" id="p-home">
+<div class="live" id="liveBar"><span class="dot" id="liveDot"></span><span id="liveTxt">Connecting to Shopify…</span><button class="btn" id="allowBtn" hidden>Allow Shopify</button></div>
+<div class="kpis">
+<div class="k"><b id="kOrders">–</b><small>Orders today</small></div>
+<div class="k"><b id="kRev">–</b><small>Revenue today</small></div>
+<div class="k"><b class="warn" id="kUnf">–</b><small>Unfulfilled, paid</small></div>
+<div class="k"><b id="kProfit">–</b><small>Profit today, after ads</small></div>
+</div>
+<div class="card"><h2>Today’s orders</h2>
+<div class="tools" id="todayList"><p class="empty">Waiting for Shopify.</p></div></div>
+</section>
+<section class="page" id="p-profit">
+<div class="seg" id="seg"><button data-k="today" class="on">Today</button><button data-k="d7">7 days</button><button data-k="d30">30 days</button></div>
+<div class="card"><h2 id="profTitle">Profit</h2><div id="profBody"><p class="empty">Loading orders from Shopify.</p></div></div>
+<div class="card"><h2>Products with no cost</h2><div id="missList"><p class="empty">Nothing to show yet.</p></div></div>
+</section>
+<section class="page" id="p-costs">
+<div class="card"><h2>Rates and fees</h2><div class="sgrid" id="setGrid"></div><p class="empty" id="setNote"></p></div>
+<div class="card"><h2>Product costs</h2>
+<div class="frow"><input id="costFilter" type="search" placeholder="Search products" autocomplete="off"><label class="chk"><input type="checkbox" id="missOnly"> Missing only</label></div>
+<div id="costRows"><p class="empty">Loading the cost sheet.</p></div>
+<p class="empty" id="costNote"></p></div>
+</section>
+<section class="page" id="p-inbox">
+<div class="card"><h2>High-priority inbox</h2>
+<p class="empty">Snapshot from 11 Dec 2026.</p>
+<div class="row"><div>Order #4271: shipment cancelled<small>Prepaid order, AWB quoted by customer</small></div><span class="tag t1">P1</span></div>
+<div class="row"><div>Order #4081: not shipped, wants shipment or refund<small>Marked urgent</small></div><span class="tag t1">P1</span></div>
+<div class="row"><div>Order not shipped despite prepayment<small>Marked urgent, delayed delivery</small></div><span class="tag t1">P1</span></div>
+<div class="row"><div>Refund request<small>Reply already sent, confirm closure</small></div><span class="tag t2">P2</span></div>
+<div class="row"><div>“Order not shipped yet” · “Delay in order”<small>Two separate customers</small></div><span class="tag t2">P2</span></div>
+<div class="row"><div>No tracking ID after 7 days<small>Reply already sent</small></div><span class="tag t3">P3</span></div>
+<div class="row"><div>Size exchange request<small>Special exception asked</small></div><span class="tag t3">P3</span></div>
+</div>
+</section>
+<section class="page" id="p-content">
+<div class="card"><h2>New content from Drive</h2>
+<div class="row"><div><a href="https://drive.google.com/drive/folders/1a5SmtTKa-vRJdnNapMVWdZj9AusTAwQh">NOREPLY March 2026</a><small>Latest campaign folder</small></div></div>
+<div class="row"><div><a href="https://drive.google.com/drive/folders/1DzC9L54PfEE5UD_66z1N-3WWwz9BvKeN">Black Waffle Knit</a><small>Product shoot</small></div></div>
+<div class="row"><div><a href="https://drive.google.com/drive/folders/1mWSxTmiSO3sZBGKHN_3yUxCSZhoByY7B">White Waffle Knit</a><small>Product shoot</small></div></div>
+<div class="row"><div><a href="https://drive.google.com/drive/folders/1r_hQCBRQ8YLIZgMgi_TQifMUZk-ZUewF">NOREPLY in Bali</a><small>Lifestyle content</small></div></div>
+<div class="row"><div><a href="https://drive.google.com/drive/folders/1SjOPQfZcTlOHCdF59HMOZZrEQVW3Ftnu">Customer testimonials</a><small>Social proof</small></div></div>
+<div class="row"><div><a href="https://drive.google.com/drive/folders/1CWuLMXwAGHFdsTIaS6JgNUE9ffD30_-Q">Rolling Loud x NOREPLY</a><small>Collab</small></div></div>
+</div>
+</section>
+<section class="page" id="p-instagram">
+<div class="card"><h2>Instagram</h2>
+<div class="row"><div>Views, last 30 days<small>To 10 Dec · +34.2% vs previous period</small></div><div><b>1,274,233</b></div></div>
+<div class="row"><div>Followers<small>+434 net · +5.0%</small></div><div><b>8,694</b></div></div>
+<div class="row"><div>Non-follower views<small>About 94% of all views · +31.8%</small></div><div>1,193,149</div></div>
+<div class="row"><div>Follower views<small>+86.5%</small></div><div>80,156</div></div>
+<div class="row"><div>Profile visits → bio link taps<small>Traffic going to the store</small></div><div>22K → 9.1K</div></div>
+<div class="row"><div>Interactions<small>Reels / Stories / Posts</small></div><div>3.5K / 302 / 255</div></div>
+<div class="row"><div>Audience<small>18–24 is 54.4%, 13–17 is 6.0%</small></div><div>89.7% men</div></div>
+<div class="row"><div>Ad spend vs ad-driven sales<small>Since December 2025, your figures</small></div><div>₹9.8L → ₹51L</div></div>
+<p class="empty">From your Instagram insights screenshots (30 days to 10 Dec). Top posts and per-creator results still need data. <a href="https://www.instagram.com/noreply.in">@noreply.in</a></p>
+</div>
+</section>
+<section class="page" id="p-creators">
+<div class="card"><h2>Influencers and creators</h2>
+<div class="row"><div>Pawwth<small>Collab post: 19.1K views · 236 likes · 33 comments · 62 shares</small></div><span class="tag t1">Top</span></div>
+<div class="row"><div>Bheriojit<small>2 collab posts: 20.4K views · 190 shares (151 on the best one)</small></div><span class="tag t1">Most shared</span></div>
+<div class="row"><div>Neel Dewan<small>Post found, grey waffle-knit top. Metrics to add.</small></div><span class="tag t2">Post found</span></div>
+<div class="row"><div>Sheena Blends<small>Impressions and orders: to be added</small></div><span class="tag t3">Pending</span></div>
+<div class="row"><div>Ansh Dhote<small>Post found on @anshhdhote. Metrics still to add.</small></div><span class="tag t2">Post found</span></div>
+<div class="row"><div>Faaham<small>Post found on @itz_fahaam. Metrics still to add.</small></div><span class="tag t2">Post found</span></div>
+<div class="row"><div>Aanchal Badola<small>Impressions and orders: to be added</small></div><span class="tag t3">Pending</span></div>
+<div class="row"><div>Yavishtha<small>Impressions and orders: to be added</small></div><span class="tag t3">Pending</span></div>
+<div class="row"><div>Aryan Nalawade<small>Impressions and orders: to be added</small></div><span class="tag t3">Pending</span></div>
+<div class="row"><div>Niva<small>Impressions and orders: to be added</small></div><span class="tag t3">Pending</span></div>
+<div class="row"><div>Cherry Chopda<small>Impressions and orders: to be added</small></div><span class="tag t3">Pending</span></div>
+<div class="row"><div>Shaguncy<small>Collab reel: 160,797 views · 86,553 viewers · 5.5K likes · 24 comments · 274 shares · 380 saves</small></div><span class="tag t1">Top</span></div>
+<div class="row"><div>Whysokai<small>Impressions and orders: to be added</small></div><span class="tag t3">Pending</span></div>
+<div class="row"><div>Pranav Rana<small>Impressions and orders: to be added</small></div><span class="tag t3">Pending</span></div>
+</div>
+</section>
+<footer><a href="#intro"><img alt="NOREPLY star" src="/star.png"></a></footer>
+<nav class="nav" aria-label="Pages">
+<a href="#home" data-p="home">Home</a>
+<a href="#profit" data-p="profit">Profit</a>
+<a href="#costs" data-p="costs">Costs</a>
+<a href="#inbox" data-p="inbox">Inbox</a>
+<a href="#content" data-p="content">Content</a>
+<a href="#instagram" data-p="instagram">IG</a>
+<a href="#creators" data-p="creators">Creators</a>
+</nav>
+<script>
+(function(){
+var names=["intro","home","profit","costs","inbox","content","instagram","creators"];
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function inr(n){return (n<0?"-":"")+"₹"+Math.abs(Math.round(n)).toLocaleString("en-IN")}
+function pc(n){return (n*100).toFixed(1)+"%"}
+function key(t){return String(t).toLowerCase().replace(/’/g,"'").replace(/'/g,"").replace(/[^a-z0-9]/g,"")}
+var DEF={razorpay:0.01,checkout:0.025,gstFees:0.18,gstSales:0.05,codAdvance:0.2,shipBase:80,shipExtra:20,cacPerOrder:0,packaging:0,fallbackCogs:0};
+var S={rates:Object.assign({},DEF),costs:{},db:null,mcp:null,today:null,todayAt:0,per:{},perKey:"today",dbReady:false,conn:"connecting"};
+var SETS=[["razorpay","Razorpay fee %",1],["checkout","Checkout fee %",1],["gstFees","GST on fees %",1],["gstSales","GST in prices %",1],["codAdvance","COD paid online %",1],["shipBase","Shipping, first 500 g (₹)",0],["shipExtra","Each extra 500 g (₹)",0],["cacPerOrder","Ad cost per order (₹)",0],["packaging","Packaging per order (₹)",0],["fallbackCogs","Cost when none set (₹)",0]];
+var SERVER="Shopify",TOOL="graphql_query";
+var FIELDS="name createdAt cancelledAt displayFinancialStatus displayFulfillmentStatus paymentGatewayNames totalPriceSet{shopMoney{amount}} totalDiscountsSet{shopMoney{amount}} totalRefundedSet{shopMoney{amount}} shippingAddress{city province} lineItems(first:15){nodes{title quantity originalUnitPriceSet{shopMoney{amount}}}}";
+function q(since){return "query($after:String){ orders(first:100, after:$after, query:\"created_at:>='"+since+"'\", sortKey:CREATED_AT, reverse:true){ pageInfo{hasNextPage endCursor} nodes{"+FIELDS+"} } }"}
+function isoZ(ms){return new Date(ms).toISOString().replace(/\.\d+Z$/,"Z")}
+function dayStart(){var n=Date.now()+19800000,d=new Date(n);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-19800000}
+function sinceFor(k){return isoZ(dayStart()-({today:0,d7:6,d30:29}[k])*864e5)}
+function parseRes(res){
+var p=res&&res.payload; if(p&&typeof p==="object"&&p.data)return p;
+if(res&&res.structuredContent&&res.structuredContent.data)return res.structuredContent;
+var t=((res&&res.content)||[]).map(function(b){return b&&b.type==="text"?b.text:""}).join("\n");
+var i=t.indexOf('{"data"'); if(i<0)i=t.indexOf("{"); var j=t.lastIndexOf("}");
+if(i<0||j<i)throw {code:"upstream_error",message:"Unreadable answer from Shopify"};
+return JSON.parse(t.slice(i,j+1));
+}
+function nodesOf(parsed){var o=parsed&&parsed.data&&parsed.data.orders;if(!o){var m=parsed&&parsed.errors&&parsed.errors[0]&&parsed.errors[0].message;throw {code:"tool_error",message:m||"No orders in the answer"}}return o}
+function toast(t){var e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove()},2600)}
+function setLive(state,txt){S.conn=state;var d=$("liveDot");d.className="dot"+(state==="on"?" on":state==="err"?" err":"");$("liveTxt").textContent=txt}
+function errText(e){
+var c=e&&e.code;
+if(c==="needs_reauth")return "Reconnect Shopify.";
+if(c==="not_configured")return "Shopify token isn’t set yet. Add SHOPIFY_STORE and SHOPIFY_TOKEN in Vercel, then redeploy.";
+if(c==="approval_required"||c==="not_in_manifest"||c==="consent_required")return "Allow Shopify to show live orders.";
+if(c==="blocked_by_policy")return "Shopify isn’t available to this page.";
+if(c==="response_too_large")return "Shopify sent more than the page can take. Try a shorter period.";
+return "Shopify didn’t answer"+(e&&e.message?": "+e.message:".");
+}
+function g(x){return x&&x.shopMoney?(parseFloat(x.shopMoney.amount)||0):0}
+function econ(o){
+var R=S.rates,total=g(o.totalPriceSet),ref=g(o.totalRefundedSet),disc=g(o.totalDiscountsSet);
+var gw=(o.paymentGatewayNames||[]).join("+"),cod=gw.indexOf("Cash on Delivery")>=0,pre=!cod&&gw.indexOf("Razorpay")>=0;
+var items=(o.lineItems&&o.lineItems.nodes)||[],mrp=0,units=0,slabs=0,cogs=0,miss=0,prods=[];
+var cancelled=!!o.cancelledAt;
+items.forEach(function(li){var qn=li.quantity||0;mrp+=g(li.originalUnitPriceSet)*qn;units+=qn;slabs+=qn*(/hoodie|sweatshirt/i.test(li.title)?2:1);
+var k=key(li.title),c=S.costs[k],has=c&&typeof c.cost==="number";
+prods.push({k:k,name:li.title,q:qn,has:has});
+if(!cancelled){if(has)cogs+=qn*c.cost;else{cogs+=qn*(R.fallbackCogs||0);miss+=qn}}});
+slabs=Math.max(slabs,1);
+var gst=(total-ref)*R.gstSales/(1+R.gstSales),net=total-ref-gst;
+var rz=(pre?total:cod?total*R.codAdvance:0)*R.razorpay,ck=total*R.checkout,gf=(rz+ck)*R.gstFees;
+var ship=cancelled?0:R.shipBase+R.shipExtra*(slabs-1),pack=cancelled?0:(R.packaging||0),cac=R.cacPerOrder||0;
+var contrib=net-rz-ck-gf-ship-cogs-pack-cac;
+return {o:o,total:total,ref:ref,disc:disc,mrp:mrp,units:units,net:net,gst:gst,rz:rz,ck:ck,gf:gf,ship:ship,cogs:cogs,pack:pack,cac:cac,contrib:contrib,miss:miss,prods:prods,cancelled:cancelled};
+}
+function sum(es){var t={n:es.length,cancelled:0,total:0,ref:0,gst:0,net:0,rz:0,ck:0,gf:0,ship:0,cogs:0,pack:0,cac:0,contrib:0,units:0,unitsMiss:0};
+es.forEach(function(e){t.total+=e.total;t.ref+=e.ref;t.gst+=e.gst;t.net+=e.net;t.rz+=e.rz;t.ck+=e.ck;t.gf+=e.gf;t.ship+=e.ship;t.cogs+=e.cogs;t.pack+=e.pack;t.cac+=e.cac;t.contrib+=e.contrib;
+if(e.cancelled)t.cancelled++;else{t.units+=e.units;t.unitsMiss+=e.miss}});return t}
+function nice(s){s=String(s||"").toLowerCase().replace(/_/g," ");return s.charAt(0).toUpperCase()+s.slice(1)}
+/* ---------- Home ---------- */
+function renderHome(){
+var box=$("todayList");
+if(!S.today){return}
+var es=S.today.map(econ),t=sum(es);
+var live=es.filter(function(e){return !e.cancelled});
+var unf=live.filter(function(e){var f=e.o.displayFinancialStatus,u=e.o.displayFulfillmentStatus;return u==="UNFULFILLED"&&(f==="PAID"||f==="PARTIALLY_PAID")}).length;
+$("kOrders").textContent=String(live.length);
+$("kRev").textContent=inr(live.reduce(function(a,e){return a+e.total},0));
+$("kUnf").textContent=String(unf);
+$("kProfit").textContent=inr(live.reduce(function(a,e){return a+e.contrib},0));
+if(!es.length){box.innerHTML='<p class="empty">No orders yet today.</p>';return}
+box.innerHTML=es.map(function(e){var o=e.o,its=(o.lineItems&&o.lineItems.nodes)||[],first=its[0]?its[0].title:"No items",more=its.length>1?" +"+(its.length-1)+" more":"";
+var a=o.shippingAddress||{},where=[a.city,a.province].filter(Boolean).join(", "),gw=(o.paymentGatewayNames||[]).join(", ");
+var st=e.cancelled?"Cancelled":nice(o.displayFinancialStatus)+" · "+nice(o.displayFulfillmentStatus);
+var tm=new Date(o.createdAt).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Kolkata"});
+return '<div class="row"><div>'+esc(o.name)+' · '+esc(tm)+'<small>'+esc(first+more)+(where?" · "+esc(where):"")+(gw?" · "+esc(gw):"")+'</small></div><div style="text-align:right">'+inr(e.total)+'<small class="'+(e.cancelled?"warn":(o.displayFulfillmentStatus==="UNFULFILLED"?"warn":"ok"))+'">'+esc(st)+'</small><small>Profit '+inr(e.contrib)+'</small></div></div>'}).join("");
+}
+function handleToday(res){
+var o=nodesOf(parseRes(res));S.today=o.nodes||[];var at=(res.cache&&res.cache.storedAt)||Date.now();S.todayAt=at;
+setLive("on","Live from Shopify · updated "+new Date(at).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Kolkata"}));
+$("allowBtn").hidden=true;renderAll();
+}
+function failToday(e){
+setLive("err",errText(e));
+var deny=e&&(e.code==="approval_required"||e.code==="not_in_manifest"||e.code==="consent_required");
+$("allowBtn").hidden=!deny;
+if(!S.today)$("todayList").innerHTML='<p class="empty">'+esc(errText(e))+'</p>';
+}
+var watching=null;
+function startToday(){
+if(!S.mcp){setLive("err","Live Shopify data needs a signed-in viewer in claude.ai.");$("todayList").innerHTML='<p class="empty">Open this page to see live orders.</p>';return}
+var input={query:q(sinceFor("today")),first:100};
+S.mcp.callTool(SERVER,TOOL,input,{cache:{staleTime:30000,gcTime:300000}}).then(function(res){
+handleToday(res);
+if(!watching)watching=S.mcp.watchTool(SERVER,TOOL,input,function(ev){if(ev.type==="data"){try{handleToday(ev.result)}catch(e){failToday(e)}}else{failToday(ev.error)}},{refetchInterval:60000});
+}).catch(failToday);
+}
+/* ---------- Profit ---------- */
+async function pull(k){
+var since=sinceFor(k),after=null,out=[];
+for(var p=0;p<12;p++){
+var input={query:q(since),first:100};if(after)input.after=after;
+var res=await S.mcp.callTool(SERVER,TOOL,input,{cache:{staleTime:60000,gcTime:300000}});
+var o=nodesOf(parseRes(res));out=out.concat(o.nodes||[]);
+if(!(o.pageInfo&&o.pageInfo.hasNextPage))break;after=o.pageInfo.endCursor;
+}
+return out;
+}
+function loadPeriod(k,force){
+if(k==="today"){renderProfit();return}
+if(!S.mcp){renderProfit();return}
+var P=S.per[k];if(P&&P.loading)return;
+if(P&&P.at&&!force&&Date.now()-P.at<90000){renderProfit();return}
+S.per[k]=Object.assign({},P,{loading:true});renderProfit();
+pull(k).then(function(list){S.per[k]={orders:list,at:Date.now(),loading:false};renderAll()}).catch(function(e){S.per[k]=Object.assign({},S.per[k],{loading:false,err:e});renderProfit()});
+}
+function periodOrders(k){if(k==="today")return S.today;var P=S.per[k];return P&&P.orders||null}
+var LBL={today:"Today",d7:"Last 7 days",d30:"Last 30 days"};
+function row(l,v,c){return '<div class="prow '+(c||"")+'"><span>'+l+'</span><span>'+v+'</span></div>'}
+function renderProfit(){
+var k=S.perKey,body=$("profBody");$("profTitle").textContent=LBL[k];
+var list=periodOrders(k),P=S.per[k];
+if(!list){body.innerHTML='<p class="empty">'+(P&&P.err?esc(errText(P.err)):S.mcp?"Loading orders from Shopify.":"Open this page to load orders.")+'</p>';$("missList").innerHTML='<p class="empty">Nothing to show yet.</p>';return}
+var es=list.map(econ),t=sum(es),live=t.n-t.cancelled;
+var cov=t.units?1-t.unitsMiss/t.units:1;
+body.innerHTML=row("Orders",String(live)+(t.cancelled?" ("+t.cancelled+" cancelled)":""))+row("Order value",inr(t.total))+row("Refunded","-"+inr(t.ref),"sub")+row("GST in prices","-"+inr(t.gst),"sub")+
+row("Net revenue",inr(t.net),"sum")+row("Razorpay fee","-"+inr(t.rz),"sub")+row("Checkout fee","-"+inr(t.ck),"sub")+row("GST on fees","-"+inr(t.gf),"sub")+row("Shipping (estimated)","-"+inr(t.ship),"sub")+
+row("Product cost","-"+inr(t.cogs),"sub")+row("Packaging","-"+inr(t.pack),"sub")+row("Contribution before ads",inr(t.net-t.rz-t.ck-t.gf-t.ship-t.cogs-t.pack),"sum")+row("Ad cost","-"+inr(t.cac),"sub")+
+row("Contribution after ads",inr(t.contrib),"sum")+row("Margin",t.net>0?pc(t.contrib/t.net):"–")+row("Orders with a product cost",pc(cov))+
+'<p class="empty">Shipping is estimated for every order that is not cancelled, so unshipped orders are included. Edit rates on the Costs page.</p>';
+var map={};es.forEach(function(e){if(e.cancelled)return;e.prods.forEach(function(p){if(!p.has){var m=map[p.k]||(map[p.k]={name:p.name,q:0});m.q+=p.q}})});
+var arr=Object.keys(map).map(function(x){return map[x]}).sort(function(a,b){return b.q-a.q});
+$("missList").innerHTML=arr.length?arr.map(function(m){return '<div class="row"><div>'+esc(m.name)+'<small>'+m.q+' sold in this period</small></div><a href="#costs">Add cost</a></div>'}).join(""):'<p class="empty">Every product sold in this period has a cost.</p>';
+}
+/* ---------- Costs ---------- */
+function renderSettings(){
+var el=$("setGrid");if(el.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;
+el.innerHTML=SETS.map(function(s){var v=S.rates[s[0]];if(v==null)v=0;var shown=s[2]?Math.round(v*10000)/100:Math.round(v*100)/100;
+return '<div><label for="s_'+s[0]+'">'+esc(s[1])+'</label><input id="s_'+s[0]+'" data-s="'+s[0]+'" data-p="'+s[2]+'" type="number" step="any" inputmode="decimal" value="'+shown+'"></div>'}).join("");
+$("setNote").textContent=S.db?"Changes save to the shared cost sheet and update every figure.":"The shared cost sheet isn’t available in this view, so changes can’t be saved.";
+}
+function prodList(){
+var m={};Object.keys(S.costs).forEach(function(k){var c=S.costs[k];m[k]={k:k,name:c.name||k,cost:typeof c.cost==="number"?c.cost:null,source:c.source||"",units:0}});
+var seen={};["today","d7","d30"].forEach(function(p){var l=periodOrders(p);if(l)seen[p]=l});
+var l30=seen.d30||seen.d7||seen.today||[];
+l30.forEach(function(o){if(o.cancelledAt)return;((o.lineItems&&o.lineItems.nodes)||[]).forEach(function(li){var k=key(li.title);var r=m[k]||(m[k]={k:k,name:li.title,cost:null,source:"New product from Shopify",units:0});r.units+=li.quantity||0})});
+return Object.keys(m).map(function(k){return m[k]});
+}
+function renderCosts(){
+var box=$("costRows");if(box.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;
+var f=($("costFilter").value||"").toLowerCase(),mo=$("missOnly").checked;
+var arr=prodList().filter(function(r){return(!f||r.name.toLowerCase().indexOf(f)>=0)&&(!mo||r.cost==null)});
+arr.sort(function(a,b){var am=a.cost==null?0:1,bm=b.cost==null?0:1;if(am!==bm)return am-bm;if(am===0&&b.units!==a.units)return b.units-a.units;return a.name.localeCompare(b.name)});
+if(!arr.length){box.innerHTML='<p class="empty">No products match.</p>'}else
+box.innerHTML=arr.map(function(r){return '<div class="crow'+(r.cost==null?" miss":"")+'"><div><span class="nm">'+esc(r.name)+'</span><small>'+esc(r.source||"No cost yet")+(r.units?" · "+r.units+" sold in 30 days":"")+'</small></div><input type="number" step="any" inputmode="decimal" aria-label="Unit cost for '+esc(r.name)+'" data-k="'+esc(r.k)+'" data-n="'+esc(r.name)+'" value="'+(r.cost==null?"":r.cost)+'" placeholder="₹"></div>'}).join("");
+var miss=prodList().filter(function(r){return r.cost==null}).length;
+$("costNote").textContent=(S.db?"":"The shared cost sheet isn’t available in this view. ")+miss+" products still need a cost. Costs come from the Webnexx price PDF; “Derived” ones were worked back from its margins.";
+}
+function saveCost(k,name,val){
+if(!S.db){toast("The cost sheet isn’t available here");return}
+var c=val===""?null:parseFloat(val);if(val!==""&&!(c>=0)){toast("Enter a number");return}
+var prev=S.costs[k]||{},d={key:k,name:name,cost:c,source:"Edited in app"};if(prev.price!=null)d.price=prev.price;
+S.db.doc("costs/"+k).set(d).then(function(){toast("Saved")}).catch(function(){toast("Couldn’t save. Try again.")});
+}
+function saveRate(k,p,val){
+if(!S.db){toast("The cost sheet isn’t available here");return}
+var v=parseFloat(val);if(!(v>=0)){toast("Enter a number");return}
+var d=Object.assign({},S.rates);d[k]=p?v/100:v;
+S.db.doc("settings/rates").set(d).then(function(){toast("Saved")}).catch(function(){toast("Couldn’t save. Try again.")});
+}
+function renderAll(){renderHome();renderProfit();renderSettings();renderCosts()}
+/* ---------- wiring ---------- */
+function go(){var h=(location.hash||"").replace("#","");if(names.indexOf(h)<0)h="intro";document.body.classList.toggle("intro",h==="intro");
+names.forEach(function(n){var el=$("p-"+n);if(el)el.classList.toggle("on",n===h)});
+document.querySelectorAll(".nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-p")===h)});window.scrollTo(0,0);
+if(h==="profit")loadPeriod(S.perKey);if(h==="costs")loadPeriod("d30");}
+window.addEventListener("hashchange",go);
+$("seg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;S.perKey=b.getAttribute("data-k");[].forEach.call($("seg").children,function(x){x.classList.toggle("on",x===b)});loadPeriod(S.perKey)});
+$("costFilter").addEventListener("input",renderCosts);$("missOnly").addEventListener("change",renderCosts);
+$("costRows").addEventListener("change",function(e){var i=e.target;if(i.dataset&&i.dataset.k)saveCost(i.dataset.k,i.dataset.n,i.value)});
+$("setGrid").addEventListener("change",function(e){var i=e.target;if(i.dataset&&i.dataset.s)saveRate(i.dataset.s,i.dataset.p==="1",i.value)});
+$("allowBtn").addEventListener("click",function(){startToday()});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&S.mcp&&S.conn==="on"){S.mcp.callTool(SERVER,TOOL,{query:q(sinceFor("today")),first:100},{cache:{refresh:true}}).then(handleToday).catch(failToday)}});
+setInterval(function(){var h=(location.hash||"").replace("#","");if(!document.hidden&&S.mcp&&(h==="profit"||h==="costs")&&S.perKey!=="today")loadPeriod(h==="costs"?"d30":S.perKey,true)},120000);
+go();renderSettings();renderCosts();
+/* backend */
+function api(path,opt){return fetch(path,opt).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.error){var e=new Error(j.error||("HTTP "+r.status));e.code=j.code||"tool_error";e.message=j.error||("HTTP "+r.status);throw e}return j})})}
+S.mcp={
+callTool:function(sv,tool,input){var m=/>='([^']+)'/.exec(input.query||"");return api("/api/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({since:m&&m[1],after:input.after||null})}).then(function(j){return {payload:j,cache:{storedAt:Date.now()}}})},
+watchTool:function(sv,tool,input,cb,o){var t=setInterval(function(){if(document.hidden)return;S.mcp.callTool(sv,tool,input).then(function(r){cb({type:"data",result:r})}).catch(function(e){cb({type:"error",error:e})})},o.refetchInterval||60000);return t}
+};
+S.db={doc:function(p){return {set:function(d){return api("/api/data",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({path:p,data:d})}).then(function(){return pollData()})}}}};
+function pollData(){return api("/api/data").then(function(j){S.costs=j.costs||{};if(j.rates)S.rates=Object.assign({},DEF,j.rates);S.dbReady=true;renderAll()}).catch(function(){S.dbReady=false;renderCosts()})}
+pollData();setInterval(function(){if(!document.hidden&&!document.activeElement.matches("input"))pollData()},20000);
+startToday();
+})();
+</script>
+</body>
+</html>
