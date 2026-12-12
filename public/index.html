@@ -93,7 +93,7 @@ input:focus{outline:2px solid rgba(255,255,255,.8);outline-offset:1px}
 <div class="card"><h2>Products with no cost</h2><div id="missList"><p class="empty">Nothing to show yet.</p></div></div>
 </section>
 <section class="page" id="p-top">
-<div class="seg" id="topSeg"><button data-k="d30" class="on">30 days</button><button data-k="all">All time</button></div>
+<div class="seg" id="topSeg"><button data-k="all" class="on">All time</button><button data-k="d30">30 days</button></div>
 <div class="two">
 <div class="card"><h2>Bestsellers</h2><div id="topProd"><p class="empty">Loading orders from Shopify.</p></div></div>
 <div class="card"><h2>Top customers</h2><div class="seg" id="custSort"><button data-s="n" class="on">By orders</button><button data-s="v">By value</button></div><div id="topCust"><p class="empty">Loading orders from Shopify.</p></div></div>
@@ -303,7 +303,7 @@ var arr=Object.keys(map).map(function(x){return map[x]}).sort(function(a,b){retu
 $("missList").innerHTML=arr.length?arr.map(function(m){return '<div class="row"><div>'+esc(m.name)+'<small>'+m.q+' sold in this period</small></div><a href="#costs">Add cost</a></div>'}).join(""):'<p class="empty">Every product sold in this period has a cost.</p>';
 }
 /* ---------- Top ---------- */
-S.topKey="d30";S.custSort="n";
+S.topKey="all";S.custSort="n";
 function renderTop(){
 var k=S.topKey,list=periodOrders(k),P=S.per[k];
 if(!list){var m='<p class="empty">'+(P&&P.err?esc(errText(P.err)):S.mcp?"Loading orders from Shopify.":"Open this page to load orders.")+'</p>';$("topProd").innerHTML=m;$("topCust").innerHTML=m;return}
