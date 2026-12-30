@@ -218,7 +218,7 @@ prods.push({k:k,name:li.title,q:qn,has:has});
 if(!cancelled){if(has)cogs+=qn*c.cost;else{cogs+=qn*(R.fallbackCogs||0);miss+=qn}}});
 slabs=Math.max(slabs,1);
 var gst=(total-ref)*R.gstSales/(1+R.gstSales),net=total-ref-gst;
-var rz=(pre?total:cod?total*R.codAdvance:0)*R.razorpay,ck=total*(cod?(R.checkoutCod||R.checkout):R.checkout),gf=(rz+ck)*R.gstFees;
+var rz=(pre?total:cod?total*R.codAdvance:0)*R.razorpay,ck=Math.min(500,Math.max(1,total*(cod?(R.checkoutCod||R.checkout):R.checkout))),gf=(rz+ck)*R.gstFees;
 var ship=cancelled?0:R.shipBase+R.shipExtra*(slabs-1),pack=cancelled?0:(R.packaging||0),cac=R.cacPerOrder||0;
 var contrib=net-rz-ck-gf-ship-cogs-pack-cac;
 return {o:o,total:total,ref:ref,disc:disc,mrp:mrp,units:units,net:net,gst:gst,rz:rz,ck:ck,gf:gf,ship:ship,cogs:cogs,pack:pack,cac:cac,contrib:contrib,miss:miss,prods:prods,cancelled:cancelled};
